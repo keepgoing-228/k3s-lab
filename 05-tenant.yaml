@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-a
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: tenant-a-quota
+  namespace: tenant-a          # Quota 是掛在 namespace 上的
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 2Gi
+    limits.cpu: "4"
+    limits.memory: 4Gi
+    pods: "5"                  # 最多 5 個 Pod
+---
+apiVersion: v1
+kind: LimitRange               # 沒宣告 resources 的 Pod 給預設值,否則 quota 會直接拒收
+metadata:
+  name: tenant-a-defaults
+  namespace: tenant-a
+spec:
+  limits:
+  - default:                   # 預設 limits
+      cpu: 500m
+      memory: 512Mi
+    defaultRequest:            # 預設 requests
+      cpu: 250m
+      memory: 256Mi
+    type: Container

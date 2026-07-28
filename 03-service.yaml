@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-svc
+spec:
+  selector:
+    app: nginx-test        # 又是 label!Service 靠它找到後端 Pod
+  ports:
+  - port: 80               # Service 自己的 port
+    targetPort: 80         # 轉發到 Pod 的 port
+  type: ClusterIP          # 預設型別:只在叢集內可達

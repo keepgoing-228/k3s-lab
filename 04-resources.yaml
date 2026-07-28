@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: greedy-pod
+spec:
+  containers:
+  - name: stress
+    image: nginx:1.27
+    resources:
+      requests:            # 調度依據:節點剩餘容量必須 >= requests 才會被排入
+        cpu: "64"
+        # cpu: "500m"        # 0.5 顆核心
+        memory: "256Mi"
+      limits:              # 執行上限:cgroup 強制,超過 memory limit 會被 OOMKill
+        cpu: "64"
+        memory: "512Mi"

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-test      # Deployment 靠這個 label 認領 Pod
+  template:                # 底下就是 Pod 的模板,跟 1a 幾乎一樣
+    metadata:
+      labels:
+        app: nginx-test    # 必須跟上面的 selector 吻合
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
