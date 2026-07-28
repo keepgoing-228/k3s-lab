@@ -1,0 +1,7 @@
+# cluster credentials — never commit kubeconfig copies
+kubeconfig
+*.kubeconfig
+k3s.yaml
+
+# local tool settings
+.claude/settings.local.json
